@@ -87,4 +87,4 @@ Olist Brazilian E-Commerce Public Dataset (Kaggle). See `data/README.md` for the
 
 ## Author
 
-YOUR NAME - [LinkedIn](https://www.linkedin.com/) - [GitHub](https://github.com/)
+Tadala Sameer Suri - [GitHub](https://github.com/sameersuri-stack)

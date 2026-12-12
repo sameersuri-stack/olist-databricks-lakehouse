@@ -1,0 +1,17 @@
+# Raw data is NOT committed (size + license). See data/README.md
+data/*.csv
+data/*.zip
+*.csv
+*.zip
+
+# Databricks / local
+.databricks/
+.env
+*.log
+
+# Python / OS
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db

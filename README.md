@@ -37,6 +37,20 @@ flowchart LR
 - **Late-delivery model:** ROC-AUC about 0.77, PR-AUC about 0.27 against a random baseline of 0.081 (about 8% of delivered orders are late). Three hyperparameter settings scored within noise of each other (PR-AUC 0.266-0.274), so the limiting factor is the feature set, not tuning.
 - **RAG:** 33,080 reviews embedded (384-dim). Off-topic questions return "The reviews do not address this." instead of invented themes.
 
+## Screenshots
+
+**Declarative pipeline graph** (bronze to silver_dp to gold)
+
+![Pipeline graph](docs/screenshots/pipeline_graph.png)
+
+**MLflow run comparison**
+
+![MLflow comparison plot](docs/screenshots/mlflow_compare_plot.png)
+
+![MLflow metrics table](docs/screenshots/mlflow_metrics_table.png)
+
+Columns in the table, left to right: `hgb_deep` (depth 10, lr 0.1, 200 iterations, PR-AUC 0.274), `hgb_shallow` (depth 4, lr 0.05, 300 iterations, PR-AUC 0.266), `hgb_baseline` (depth 6, lr 0.1, 200 iterations, PR-AUC 0.273). Tuning barely moves the score.
+
 ## Design decisions worth reading
 
 1. **No target leakage.** Features are limited to what is known at purchase time (price, freight, weight, promised delivery days, states, month, weekday). `delivery_days` and `review_score` exist only after delivery, so they are excluded.
